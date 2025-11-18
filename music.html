@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creator Music - StreamHub</title>
+  <link rel="stylesheet" href="style/home.css">
+  <style>
+    .music-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .track-card {
+      background: #1a1a1a;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #222;
+      transition: 0.3s ease, box-shadow 0.3s ease;
+    }
+    .track-card:hover {
+      box-shadow: 0 0 15px rgba(229, 9, 20, 0.7);
+    }
+    .track-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .track-card h3 {
+      margin: 0 0 5px 0;
+    }
+    .btn {
+      display: inline-block;
+      padding: 8px 12px;
+      background: #e50914;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      margin-right: 5px;
+      transition: 0.3s ease;
+    }
+    .btn:hover {
+      background: #b20710;
+    }
+    form {
+      background: #111;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      border: 1px solid #222;
+      background: #1a1a1a;
+      color: #fff;
+    }
+    form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>StreamHub Creator - Music</h1>
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="movies.html">Movies</a>
+    <a href="blog.html">Blog</a>
+    <a href="analytics.html">Analytics</a>
+  </nav>
+</header>
+
+<section>
+  <form id="trackForm">
+    <h2>Upload New Track</h2>
+    <label for="title">Title</label>
+    <input type="text" id="title" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" rows="3" required></textarea>
+
+    <label for="cover">Cover Image URL</label>
+    <input type="text" id="cover" required>
+
+    <label for="file">Audio File URL</label>
+    <input type="text" id="file" required>
+
+    <button class="btn" type="submit">Upload Track</button>
+  </form>
+</section>
+
+<section class="music-container" id="tracksContainer">
+  <!-- Track cards will appear here -->
+</section>
+
+<script>
+const trackForm = document.getElementById('trackForm');
+const tracksContainer = document.getElementById('tracksContainer');
+let tracks = [];
+
+function renderTracks() {
+  tracksContainer.innerHTML = '';
+  tracks.forEach((track, index) => {
+    const card = document.createElement('div');
+    card.classList.add('track-card');
+    card.innerHTML = `
+      <img src="${track.cover}" alt="${track.title}">
+      <h3>${track.title}</h3>
+      <p>${track.description}</p>
+      <audio controls src="${track.file}"></audio>
+      <button class="btn" onclick="deleteTrack(${index})">Delete</button>
+    `;
+    tracksContainer.appendChild(card);
+  });
+}
+
+function deleteTrack(index) {
+  tracks.splice(index, 1);
+  renderTracks();
+}
+
+trackForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const newTrack = {
+    title: document.getElementById('title').value,
+    description: document.getElementById('description').value,
+    cover: document.getElementById('cover').value,
+    file: document.getElementById('file').value
+  };
+  tracks.push(newTrack);
+  renderTracks();
+  trackForm.reset();
+});
+</script>
+
+</body>
+</html>
