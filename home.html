@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Dashboard - StreamHub</title>
+  <link rel="stylesheet" href="style/home.css">
+</head>
+<body>
+
+<div id="sidebar" class="sidebar">
+  <br><br><br><br><br>
+  <a href="#movies" class="dropdown-btn">Movies ▼</a>
+  <div class="dropdown-container">
+    <a href="movies.html">Upload New Movie</a>
+    <a href="#all-movies">All Movies</a>
+  </div>
+  <a href="#music" class="dropdown-btn">Music ▼</a>
+  <div class="dropdown-container">
+    <a href="#new-music">Upload New Track</a>
+    <a href="#all-music">All Tracks</a>
+  </div>
+  <a href="#blog">Blog</a>
+  <a href="#analytics">Analytics</a>
+  <a href="#account">Account</a>
+</div>
+
+<button id="menuToggle" class="menu-btn">☰</button>
+
+<header class="header-with-btn">
+  <h1 class="h11">Entertainment-hub Creator</h1>
+  <nav>
+    <a href="#movies">Movies</a>
+    <a href="#music">Music</a>
+    <a href="#blog">Blog</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#account">Account</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Welcome, Creator</h2>
+  <p>Upload, manage, and monetize your movies, music, and blog posts all in one place.</p>
+</section>
+
+<section class="content-section">
+  <div class="card" id="movies">
+    <h3> Manage Movies</h3>
+    <p>Upload new movies, view performance, and manage your catalog.</p>
+    <a class="btn" href="movies.html">Upload Movie</a>
+  </div>
+
+  <div class="card" id="music">
+    <h3> Manage Music</h3>
+    <p>Upload tracks, albums, and track your listeners' engagement.</p>
+    <a class="btn" href="#">Upload Music</a>
+  </div>
+
+  <div class="card" id="blog">
+    <h3> Write Blog Posts</h3>
+    <p>Create blog content to engage your audience and grow your fanbase.</p>
+    <a class="btn" href="#">Create Post</a>
+  </div>
+
+  <div class="card" id="analytics">
+    <h3> Analytics</h3>
+    <p>Track your movie streams, music plays, and blog traffic.</p>
+    <a class="btn" href="#">View Analytics</a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 StreamHub | Creator Dashboard
+</footer>
+
+<script src="scripts/home.js"></script>
+
+</body>
+</html>

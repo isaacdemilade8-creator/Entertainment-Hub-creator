@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="assets/favicon.jpeg" type="image/x-icon">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <div class="container">
+    <div class="h22">
+    <h2>Create Account</h2>
+    </div>
+
+    <form id="signupForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <select title="role" id="role" required>
+  <option value="" disabled selected hidden>Select Role</option>
+  <option value="musician">Musician</option>
+  <option value="movie_producer">Movie Producer</option>
+  <option value="blogger">Blogger</option>
+</select>
+
+      <button type="submit">Sign Up</button>
+      
+
+      <p class="wer">Already have an account? <a href="signin.html">Login</a></p>
+    </form>
+  </div>
+  <script src="scripts/login.js"></script>
+</body>
+<html>
